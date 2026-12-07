@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Valxel reporting template: approved data contracts into reporting tables (Postgres, row-level security) and filtered topics for Kafka Connect, with per-field rules from each field's class."
 requires-python = ">=3.12"
 dependencies = [
-  "confluent-kafka>=2.16,<3",
+  "confluent-kafka>=2.16.2,<3",
   "psycopg[binary]>=3.3.9,<4",
   "pydantic>=2.14.4,<3",
   "pydantic-settings>=2.16,<3",
