@@ -17,7 +17,7 @@ dependencies = [
   "sentry-sdk>=2.72,<3",
   # Signing in as the workload identity, with a token (GCP: Cloud SQL IAM; Azure: Microsoft Entra).
   "google-auth>=2.40,<3",
-  "azure-identity>=1.25,<2",
+  "azure-identity>=1.27.1,<2",
 ]
 
 [project.scripts]
