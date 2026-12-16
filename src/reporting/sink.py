@@ -25,12 +25,12 @@ from dataclasses import dataclass
 from typing import Any
 
 from opentelemetry import propagate
+from valxel.telemetry import tracer
 
 from .config import Config, Table
 from .contracts import ContractError, Contracts, count, summary_line
 from .rules import Tokenizer, row
 from .store import Store
-from .telemetry import tracer
 
 log = logging.getLogger("reporting.sink")
 
@@ -115,7 +115,7 @@ class Runner(threading.Thread):
             "reporting.output": self.output.kind,
             "messaging.kafka.offset": int(msg.offset() or 0),
         }
-        with tracer().start_as_current_span(
+        with tracer("reporting").start_as_current_span(
             "reporting.apply", context=producer_context(msg), attributes=attributes
         ) as span:
             outcome = self._step(msg)
