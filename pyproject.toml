@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "Valxel reporting template: approved data contracts into reporting tables (Postgres, row-level security) and filtered topics for Kafka Connect, with per-field rules from each field's class."
 requires-python = ">=3.12"
 dependencies = [
+  "valxel[kafka,metrics,fastapi] @ git+https://github.com/valxel-platform/valxel-py@v0.1.0",
   "confluent-kafka>=2.16.2,<3",
   "psycopg[binary]>=3.3.9,<4",
   "pydantic>=2.14.4,<3",
@@ -30,6 +31,9 @@ dev = ["pytest>=9.2", "pytest-cov>=7.1", "ruff>=0.17.6", "mypy>=2.4", "types-pyy
 [build-system]
 requires = ["hatchling>=1.33.0"]
 build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true  # the platform library, pinned by tag (one version per product)
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/reporting"]

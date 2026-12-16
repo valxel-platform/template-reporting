@@ -108,8 +108,9 @@ def test_rows_move_forward_and_reports_see_only_their_tenant(store: PgStore) -> 
 def test_tenant_grants_through_the_admin_command(store: PgStore, monkeypatch: pytest.MonkeyPatch) -> None:
     import io
 
+    from valxel.audit import Auditor, MemorySink
+
     from reporting import admin
-    from reporting.audit import Auditor, MemorySink
 
     from .conftest import ROOT
 

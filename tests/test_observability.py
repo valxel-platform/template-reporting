@@ -9,10 +9,11 @@ from typing import Any
 
 import pytest
 from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
+from valxel import telemetry
+from valxel.audit import Auditor, MemorySink
 
-from reporting import admin, errors, logs, telemetry
+from reporting import admin, errors, logs
 from reporting.app import auditor, record_flow
-from reporting.audit import Auditor, MemorySink
 from reporting.settings import Settings
 from reporting.sink import Output
 from reporting.store import MemoryStore
@@ -93,7 +94,7 @@ def test_log_lines_are_json_with_the_trace_and_the_exception() -> None:
     log = logging.getLogger("reporting.test")
     log.addHandler(handler)
     try:
-        with telemetry.tracer().start_as_current_span("x"):
+        with telemetry.tracer("reporting").start_as_current_span("x"):
             try:
                 raise ValueError("boom")
             except ValueError:
@@ -109,7 +110,7 @@ def test_log_lines_are_json_with_the_trace_and_the_exception() -> None:
 def test_error_reports_carry_the_component_and_trace_and_nothing_personal() -> None:
     import sentry_sdk
 
-    with telemetry.tracer().start_as_current_span("x"):
+    with telemetry.tracer("reporting").start_as_current_span("x"):
         event = errors.scrub(
             {
                 "user": {"id": "u"},
@@ -119,7 +120,9 @@ def test_error_reports_carry_the_component_and_trace_and_nothing_personal() -> N
                 "logentry": {"message": "bad %s", "params": ["p-77"]},
             }
         )
-    assert "user" not in event and "request" not in event and "value" not in event["exception"]["values"][0]
+    assert (
+        "user" not in event and event.get("request") == {"url": "/x"} and "value" not in event["exception"]["values"][0]
+    )
     assert event["logentry"] == {"message": "bad %s"} and event["tags"]["trace_id"]
     assert errors.start_errors({}) is False
     assert errors.start_errors({"SENTRY_DSN": "https://k@sentry.example.com/1"})

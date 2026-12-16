@@ -41,7 +41,7 @@ class Settings(BaseSettings):
     # the mesh lets the data plane's metrics collector reach that port only. The sink serves no API.
     port: int = 8081
     product: str = ""  # the product's id, e.g. emr: in audit records
-    # Audit trail (audit.py): "kafka" in deployed environments, "log" locally. Required (a sink that
+    # Audit trail (valxel.audit): "kafka" in deployed environments, "log" locally. Required (a sink that
     # can't record where data goes doesn't start) for payments and PHI unless set.
     audit_sink: str = "log"
     audit_kafka_bootstrap: str = ""

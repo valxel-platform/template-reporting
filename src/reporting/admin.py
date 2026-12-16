@@ -15,7 +15,8 @@ from __future__ import annotations
 import sys
 from typing import TextIO
 
-from .audit import Actor, Auditor
+from valxel.audit import Actor, Auditor
+
 from .component import COMPONENT
 from .config import ConfigError, load
 from .connect import database_url

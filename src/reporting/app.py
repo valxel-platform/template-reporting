@@ -9,9 +9,10 @@ import signal
 import threading
 
 from prometheus_client import start_http_server
+from valxel import telemetry
+from valxel.audit import Actor, Auditor, make_sink
 
-from . import errors, logs, telemetry
-from .audit import Actor, Auditor, make_sink
+from . import errors, logs
 from .component import COMPONENT
 from .config import Config, load
 from .connect import database_url
